@@ -171,3 +171,34 @@ confusionMatrix(
 #325 customers were correctly predicted to churn.
 #235 customers actually churned, but the model predicted they would stay.
 #163 customers actually stayed, but the model predicted they would churn.
+#####################################################################################
+
+#install.packages("tree")
+library(tree)
+
+# Fit a classification tree to predict customer churn
+tree_model <- tree(Churn ~ ., data = train_data)
+
+# Display model summary
+summary(tree_model)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
