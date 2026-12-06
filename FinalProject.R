@@ -1,5 +1,9 @@
 #"What characteristics are associated with customers who are likely to retain their telecommunications subscription?"
 
+
+
+
+
 #Read data into R and preprocess data
 #Necessary libraries
 library(tidyverse)
@@ -27,6 +31,7 @@ clean_data <- clean_data %>%
     Churn = factor(Churn, levels = c("No", "Yes"))
   )
 clean_data
+
 
 
 #Now to split data into test and train NOW to prevent data leakage
@@ -101,13 +106,11 @@ round(exp(coef(glm_no_total)), 3)
 
 
 anova(glm_no_total, glm_best, test = "Chisq")
-#Your null hypothesis is:
-#(H_0\): Including TotalCharges does not significantly improve model fit.
-#(H_1\): Including TotalCharges significantly improves model fit.
+#H0 Including TotalCharges does not significantly improve model fit.
+#(H1: Including TotalCharges significantly improves model fit.
 #High correlation but nshould not remove total charges
 #Since: p=0.0004553 < 0.05
 #also aic goes higher without total charges
-#lets plot both and see
   
   
   
@@ -173,6 +176,9 @@ confusionMatrix(
 #163 customers actually stayed, but the model predicted they would churn.
 #####################################################################################
 
+
+
+
 #install.packages("tree")
 library(tree)
 
@@ -211,6 +217,8 @@ tree_results <- confusionMatrix(
 
 tree_results
 #accuracy of 0.7932
+#compare results in report at the end
+######################################################################################################
 
 
 
