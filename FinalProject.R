@@ -79,7 +79,7 @@ glm_full <- glm(Churn ~ ., data = train_data, family = binomial)
 #   I pick the best model by AIC 
 glm_best <- step(glm_full, direction = "backward", trace = FALSE)
 library(car)
-# k summary & VIF of the winning GLM 
+# summary & VIF of the winning GLM 
 summary(glm_best)
 vif(glm_best)
 #inflation between tenure and charges
@@ -93,7 +93,7 @@ cat("AIC with TotalCharges:   ", AIC(glm_best), "\n")
 cat("AIC without TotalCharges:", AIC(glm_no_total), "\n")
 print(vif(glm_no_total))
 
-# View clean coefficients & Odds Ratios for your report
+# View clean coefficients & Odds Ratios(include in report and powerpoint)
 summary(glm_no_total)
 round(exp(coef(glm_no_total)), 3)
 
@@ -101,7 +101,7 @@ round(exp(coef(glm_no_total)), 3)
 
 
 anova(glm_no_total, glm_best, test = "Chisq")
-#Your null hypothesis is:
+# null hypothesis is:
 #(H0: Including TotalCharges does not significantly improve model fit.
 #(H1: Including TotalCharges significantly improves model fit.
 #High correlation but nshould not remove total charges
