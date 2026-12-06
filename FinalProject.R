@@ -1,9 +1,5 @@
 #"What characteristics are associated with customers who are likely to retain their telecommunications subscription?"
 
-
-
-
-
 #Read data into R and preprocess data
 #Necessary libraries
 library(tidyverse)
@@ -31,7 +27,6 @@ clean_data <- clean_data %>%
     Churn = factor(Churn, levels = c("No", "Yes"))
   )
 clean_data
-
 
 
 #Now to split data into test and train NOW to prevent data leakage
@@ -70,7 +65,7 @@ test_data  <- clean_data[-trainIndex, ]
 #pairs plot with co variates to see if there is multicolinearlty. Numeric = covariates
 pairs(train_data[sapply(train_data, is.numeric)])
 #High multicolinearilty
-# Compute exact Pearson correlation matrix on the training set's continuous covariates
+# find  Pearson correlation matrix on the training set
 cor_matrix <- cor(train_data[, c("tenure", "MonthlyCharges", "TotalCharges")])
 print(round(cor_matrix, 3))
 
@@ -78,13 +73,13 @@ print(round(cor_matrix, 3))
 #monthly charges and total charges have a somewhat high correlation of 0.655
 
 
-# 1. Fit full GLM
+#  Fit full GLM
 glm_full <- glm(Churn ~ ., data = train_data, family = binomial)
 
-# 2.  pick the best model by AIC 
+#   I pick the best model by AIC 
 glm_best <- step(glm_full, direction = "backward", trace = FALSE)
-
-# 3. Check summary & VIF of the winning GLM 
+library(car)
+# k summary & VIF of the winning GLM 
 summary(glm_best)
 vif(glm_best)
 #inflation between tenure and charges
@@ -93,12 +88,12 @@ vif(glm_best)
 #remove total charges
 glm_no_total <- update(glm_best, . ~ . - TotalCharges)
 
-# 2. Compare AIC and check VIFs 
+#Compare AIC and check VIFs 
 cat("AIC with TotalCharges:   ", AIC(glm_best), "\n")
 cat("AIC without TotalCharges:", AIC(glm_no_total), "\n")
 print(vif(glm_no_total))
 
-# 3. View clean coefficients & Odds Ratios for your report
+# View clean coefficients & Odds Ratios for your report
 summary(glm_no_total)
 round(exp(coef(glm_no_total)), 3)
 
@@ -106,12 +101,13 @@ round(exp(coef(glm_no_total)), 3)
 
 
 anova(glm_no_total, glm_best, test = "Chisq")
-#H0 Including TotalCharges does not significantly improve model fit.
+#Your null hypothesis is:
+#(H0: Including TotalCharges does not significantly improve model fit.
 #(H1: Including TotalCharges significantly improves model fit.
 #High correlation but nshould not remove total charges
 #Since: p=0.0004553 < 0.05
 #also aic goes higher without total charges
-  
+
   
   
 #Predictions with TotalCharges
@@ -176,9 +172,6 @@ confusionMatrix(
 #163 customers actually stayed, but the model predicted they would churn.
 #####################################################################################
 
-
-
-
 #install.packages("tree")
 library(tree)
 
@@ -186,9 +179,9 @@ library(tree)
 tree_model <- tree(Churn ~ ., data = train_data)
 
 # Display model summary
+set.seed(1)
 summary(tree_model)
-
-What my tree model
+#What my tree model
 ## The decision tree selected Contract, MonthlyCharges,
 # InternetService and tenure as useful variables for predicting churn.
 # It created 6 final groups of customers, with a training
@@ -217,11 +210,10 @@ tree_results <- confusionMatrix(
 
 tree_results
 #accuracy of 0.7932
-#compare results in report at the end
-######################################################################################################
 
+###########################################################################
 
-
+#
 
 
 
