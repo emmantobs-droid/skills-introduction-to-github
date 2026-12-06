@@ -182,6 +182,37 @@ tree_model <- tree(Churn ~ ., data = train_data)
 # Display model summary
 summary(tree_model)
 
+What my tree model
+## The decision tree selected Contract, MonthlyCharges,
+# InternetService and tenure as useful variables for predicting churn.
+# It created 6 final groups of customers, with a training
+# misclassification rate of 21.14%. but not on the test data!!
+#Misclassification error rate: 0.2114 = 1041 / 4924 
+
+#now plot
+# Display the decision tree
+plot(tree_model)
+text(tree_model, pretty = 0)
+
+#test accuracy on testing data
+# Predict customer churn using the test data
+tree_predictions <- predict(
+  tree_model,
+  newdata = test_data,
+  type = "class"
+)
+
+# Compare predictions with the actual results
+tree_results <- confusionMatrix(
+  tree_predictions,
+  test_data$Churn,
+  positive = "Yes"
+)
+
+tree_results
+#accuracy of 0.7932
+
+
 
 
 
